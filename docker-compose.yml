@@ -1,0 +1,18 @@
+services:
+  xair-visual-gazebo:
+    build: .
+    image: xair-temporal-validation-visual-gazebo:latest
+    container_name: xair_visual_gazebo
+    command: ["./run.sh", "gazebo-gui"]
+    environment:
+      - DISPLAY=${DISPLAY}
+      - WAYLAND_DISPLAY=${WAYLAND_DISPLAY}
+      - XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR}
+      - PULSE_SERVER=${PULSE_SERVER}
+      - TURTLEBOT3_MODEL=burger
+      - QT_X11_NO_MITSHM=1
+      - LIBGL_ALWAYS_SOFTWARE=1
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /mnt/wslg:/mnt/wslg:rw
+      - ./logs:/xair/logs
